@@ -1,9 +1,9 @@
 # main
 from textnode import TextNode, TextType
+from go_static import wipe_cpy_generate
 
 def main():
-    node = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
-    print(node)
+    wipe_cpy_generate("./content", "./src/template.html", "./public")
 
 
 main()

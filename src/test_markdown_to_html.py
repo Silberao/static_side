@@ -1,5 +1,5 @@
 import unittest
-from markdown_to_html import markdown_to_html_node
+from markdown_to_html import markdown_to_html_node, extract_title
 
 class TestFullPath(unittest.TestCase):
     def test_paragraphs(self):
@@ -32,5 +32,16 @@ class TestFullPath(unittest.TestCase):
         html = node.to_html()
         self.assertEqual(
             html,
-            "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
+            "<div><pre><code>This is text that _should_ remain\n the **same** even with inline stuff\n</code></pre></div>",
         )
+
+    def test_title_extract(self):
+        title = "#  good idea "
+        ex_title = extract_title(title)
+        self.assertEqual(ex_title, "good idea")
+        mdn = """#NiceTitle
+Totally good idea
+# Other h1 heading, not the title
+**good**"""
+        ex_title = extract_title(mdn)
+        self.assertEqual(ex_title, "NiceTitle")

@@ -78,3 +78,9 @@ def strip_quote(txt: str) -> str:
 
 def text_to_children(txt: str) -> list[HTMLNode]:
     return [text_node_to_html_node(x) for x in text_to_textnodes(txt)]
+
+def extract_title(markdown:str)->str:
+    titles = [x for x in markdown.split("\n\n") if "#" in x[0]]
+    if titles == []:
+        raise ValueError("No title in markdown, aborting")
+    return titles[0].lstrip("#").strip()
