@@ -29,7 +29,8 @@ class LeafNode(HTMLNode):
             raise ValueError("LeafNode must have a value")
         if not self.tag:
             return str(self.value)
-        result = f'<{self.tag}{" " + " ".join([f"{x}=\"{y}\"" for x,y in self.props.items()]) if self.props else ""}>{self.value}</{self.tag}>'
+        l_s = " ".join([f'{x}="{y}"' for x,y in self.props.items()]) if self.props else ""
+        result = f'<{self.tag}{" " + l_s}>{self.value}</{self.tag}>'
         if self.tag == "code":
             result = f"<pre>{result}</pre>"
         return result
@@ -48,4 +49,5 @@ class ParentNode(HTMLNode):
             raise ValueError("ParentNode must have a tag")
         if self.children is None:
             raise ValueError("ParentNode must have children")
-        return f'<{self.tag}{" " + " ".join([f"{x}=\"{y}\"" for x,y in self.props.items()]) if self.props else ""}>{"".join([x.to_html() for x in self.children])}</{self.tag}>'
+        l_s = " ".join([f'{x}="{y}"' for x,y in self.props.items()]) if self.props else ""
+        return f'<{self.tag}{" " + l_s}>{"".join([x.to_html() for x in self.children])}</{self.tag}>'
