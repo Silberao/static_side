@@ -1,1 +1,1 @@
-python3 src/main.py "/static_side/"
+python3 src/main.py "https://silberao.github.io/static_side/"
